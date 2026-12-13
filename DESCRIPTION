@@ -12,6 +12,7 @@ Depends:
 Imports:
     ape,
     cli,
+    coda,
     httr2,
     parallel,
     processx,
