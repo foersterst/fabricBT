@@ -6,18 +6,18 @@ fabricBT runs the Fabric model of [BayesTraits](http://www.evolution.reading.ac.
 
 Install fabricBT from GitHub with pak:
 
-```r
+``` r
 # install.packages("pak")
 pak::pak("foersterst/fabricBT")
 ```
 
 fabricBT uses three external programs: BayesTraits V5, FabricTools and FabricPostProcessor. Install them one time with:
 
-```r
+``` r
 library(fabricBT)
 
-check_software()    # shows which programs fabricBT can find
-install_software()  # downloads the missing programs
+check_software() # shows which programs fabricBT can find
+install_software() # downloads the missing programs
 ```
 
 If the programs are already on your computer, give their folders with `set_software_path()`.
@@ -26,10 +26,15 @@ If the programs are already on your computer, give their folders with `set_softw
 
 Fit the Fabric model to the carapace length of 21 *Diplocentrus* scorpion species:
 
-```r
+``` r
+data("diplocentrus")
+
+# Fabric model with no global trend
 fit <- fit_fabric(
   tree = diplocentrus$tree,
   data = diplocentrus$data,
+  betas = TRUE, 
+  scalars = TRUE,
   trend = FALSE,
   priors = list(beta = "gamma 4.08 0.0703"),
   n_chains = 4,
@@ -37,12 +42,31 @@ fit <- fit_fabric(
   burnin = 1e5,
   sample = 1000,
   stones = c(100, 1000),
-  dir = "fabric"
+  dir = "fabric",
+  lock_model = TRUE, 
+  beta_cost = 2, 
+  prefix = "myFabric"
 )
 
+# check convergence
 check_convergence(fit$path[fit$file == "Log"])
+
+# summarise log files
 summarise_log(fit$path[fit$file == "Log"], interval_type = "hpd")
+
+# summaryse stones
 summarise_stones(fit$path[fit$file == "Stones"])
 ```
 
-`fit_fabric()` also fits the other models of the Fabric family. Set `betas`, `scalars` and `trend` to select a model.
+`fit_fabric()` also fits the other models of the Fabric family by enabling/disabling arguments `betas`, `scalars` and `trend`:
+
+| Model                  | `betas` | `scalars` | `trend` |
+|------------------------|---------|-----------|---------|
+| BM                     | FALSE   | FALSE     | FALSE   |
+| Betas only             | TRUE    | FALSE     | FALSE   |
+| Scalars only           | FALSE   | TRUE      | FALSE   |
+| Fabric                 | TRUE    | TRUE      | FALSE   |
+| Fabric + Global trend  | TRUE    | TRUE      | TRUE    |
+| Scalars + Global trend | FALSE   | TRUE      | TRUE    |
+
+See Table 1 in Pagel et al. ([2022](https://www.nature.com/articles/s41467-022-28595-z)) for an example.
