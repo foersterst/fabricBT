@@ -54,7 +54,7 @@ check_convergence(fit$path[fit$file == "Log"])
 # summarise log files
 summarise_log(fit$path[fit$file == "Log"], interval_type = "hpd")
 
-# summaryse stones
+# summarise stones
 summarise_stones(fit$path[fit$file == "Stones"])
 ```
 
