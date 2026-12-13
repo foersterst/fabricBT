@@ -59,7 +59,7 @@ summarise_log <- function(
   prob = 0.95,
   print = TRUE
 ) {
-  .check_logfile(logfile)
+  .check_files(logfile)
   interval_type <- rlang::arg_match(interval_type)
   if (!is.numeric(prob) || length(prob) != 1 || is.na(prob) || prob <= 0 || prob >= 1) {
     cli::cli_abort("{.arg prob} must be one number between 0 and 1.")

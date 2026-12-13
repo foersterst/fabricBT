@@ -54,7 +54,7 @@
 #' conv$per_chain
 #' }
 check_convergence <- function(logfile, print = TRUE) {
-  .check_logfile(logfile)
+  .check_files(logfile)
   .check_flag(print)
   samples <- .read_logs(logfile)
   n <- length(samples)

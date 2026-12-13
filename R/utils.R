@@ -12,6 +12,37 @@
   path
 }
 
+#' Check that an argument contains the paths of files that exist
+#'
+#' @param x The value that the user gave.
+#' @param arg The name of the argument for the error message.
+#' @param call The environment of the function that the error message shows.
+#' @return `NULL`, invisibly.
+#' @noRd
+.check_files <- function(
+  x,
+  arg = rlang::caller_arg(x),
+  call = rlang::caller_env()
+) {
+  if (!is.character(x) || length(x) == 0 || anyNA(x)) {
+    cli::cli_abort(
+      "{.arg {arg}} must be a character vector of paths, not {.obj_type_friendly {x}}.",
+      call = call
+    )
+  }
+  missing <- x[!file.exists(x)]
+  if (length(missing) > 0) {
+    cli::cli_abort(
+      c(
+        "Can't find {length(missing)} file{?s} in {.arg {arg}}.",
+        "x" = "Missing: {.file {utils::head(missing, 5)}}."
+      ),
+      call = call
+    )
+  }
+  invisible()
+}
+
 #' Check that an argument is `TRUE` or `FALSE`
 #'
 #' @param x The value to check.
@@ -27,32 +58,6 @@
   if (!rlang::is_bool(x)) {
     cli::cli_abort(
       "{.arg {arg}} must be {.code TRUE} or {.code FALSE}, not {.obj_type_friendly {x}}.",
-      call = call
-    )
-  }
-  invisible()
-}
-
-#' Check the paths of log files
-#'
-#' @param logfile The value that the user gave.
-#' @param call The environment of the function that the error message shows.
-#' @return `NULL`, invisibly.
-#' @noRd
-.check_logfile <- function(logfile, call = rlang::caller_env()) {
-  if (!is.character(logfile) || length(logfile) == 0 || anyNA(logfile)) {
-    cli::cli_abort(
-      "{.arg logfile} must be a character vector of paths, not {.obj_type_friendly {logfile}}.",
-      call = call
-    )
-  }
-  missing <- logfile[!file.exists(logfile)]
-  if (length(missing) > 0) {
-    cli::cli_abort(
-      c(
-        "Can't find {length(missing)} log file{?s}.",
-        "x" = "Missing: {.file {utils::head(missing, 5)}}."
-      ),
       call = call
     )
   }
