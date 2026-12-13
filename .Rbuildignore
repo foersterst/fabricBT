@@ -2,3 +2,7 @@
 ^\.Rproj\.user$
 ^other$
 ^LICENSE\.md$
+^_pkgdown\.yml$
+^docs$
+^pkgdown$
+^\.github$

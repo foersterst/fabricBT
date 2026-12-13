@@ -28,3 +28,5 @@ Config/roxygen2/version: 8.1.2
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 LazyData: true
+URL: https://foersterst.github.io/fabricBT/, https://github.com/foersterst/fabricBT
+BugReports: https://github.com/foersterst/fabricBT/issues

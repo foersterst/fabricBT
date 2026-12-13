@@ -1,0 +1,23 @@
+url: https://foersterst.github.io/fabricBT/
+template:
+  bootstrap: 5
+
+reference:
+- title: External software
+  desc: Find, install and register BayesTraits, FabricTools and FabricPostProcessor.
+  contents:
+  - check_software
+  - install_software
+  - set_software_path
+- title: Fit models
+  contents:
+  - fit_fabric
+- title: Check and summarise the chains
+  contents:
+  - check_convergence
+  - summarise_log
+  - summarise_stones
+  - starts_with("print.")
+- title: Data
+  contents:
+  - diplocentrus
