@@ -23,7 +23,7 @@
 #' @source Foerster, S. Í. A. (2026). Biomechanical trade-offs and the
 #'   evolutionary dynamics of weapon morphology: Phylogenetic comparative
 #'   evidence from scorpion pincers. *Evolution*, qpag097.
-#'   \doi{10.1093/evolut/qpag097}
+#'   https://doi.org/10.1093/evolut/qpag097
 #'
 #' @examples
 #' diplocentrus$data
