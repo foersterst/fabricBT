@@ -70,3 +70,5 @@ summarise_stones(fit$path[fit$file == "Stones"])
 | Scalars + Global trend | FALSE   | TRUE      | TRUE    |
 
 See Table 1 in Pagel et al. ([2022](https://www.nature.com/articles/s41467-022-28595-z)) for an example.
+
+Visit the [package website](https://foersterst.github.io/fabricBT/), or my [personal website](https://foersterst.github.io) for more.
