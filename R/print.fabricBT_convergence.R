@@ -20,9 +20,9 @@ print.fabricBT_convergence <- function(x, ...) {
   n_chains <- length(unique(x$per_chain$chain))
   n_samples <- attr(x, "n_samples")
   each <- if (n_chains > 1) " each" else ""
-  cli::cat_rule(cli::format_inline(
+  header <- cli::format_inline(
     "Convergence of {n_chains} chain{?s} (pooled, {n_samples} samples{each})"
-  ))
+  )
   parameter <- format(c("Parameter", pooled$parameter))
   ess <- .format_cells("ESS", formatC(pooled$ESS, format = "f", digits = 0))
   rhat <- .format_cells("R-hat", formatC(pooled$rhat, format = "f", digits = 3))
@@ -34,14 +34,24 @@ print.fabricBT_convergence <- function(x, ...) {
   ess[body] <- .paint(ess[body], .ess_level(pooled$ESS))
   rhat[body] <- .paint(rhat[body], .rhat_level(pooled$rhat))
   upper[body] <- .paint(upper[body], .rhat_level(pooled$upper_rhat))
-  cli::cat_line(paste(parameter, ess, rhat, upper, sep = "  "))
-  cli::cat_line()
-  cli::cat_line(
+  parameter[1] <- cli::col_cyan(parameter[1])
+  ess[1] <- cli::col_cyan(ess[1])
+  rhat[1] <- cli::col_cyan(rhat[1])
+  upper[1] <- cli::col_cyan(upper[1])
+  legend <- paste0(
     cli::col_yellow("Yellow"),
     ": ESS 100 to 200, or R-hat 1.05 to 1.10. ",
     cli::col_red("Red"),
     ": ESS below 100, or R-hat above 1.10."
   )
+  # One call on the cli stream, so console output from the progress bars
+  # can't interleave with the table.
+  cli::cli_verbatim(c(
+    cli::rule(left = header),
+    paste(parameter, ess, rhat, upper, sep = "  "),
+    " ",
+    legend
+  ))
   invisible(x)
 }
 
