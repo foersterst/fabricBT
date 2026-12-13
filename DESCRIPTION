@@ -1,0 +1,29 @@
+Package: fabricBT
+Title: Run the Fabric and Fabric Regression Models of 'BayesTraits'
+Version: 0.0.0.9000
+Authors@R:
+    person("Stenio", "Foerster", , "stenio.foerster@slu.se", role = c("aut", "cre"))
+Description: Prepares the data, runs the Fabric and Fabric Regression models
+    in 'BayesTraits', post-processes the results with 'FabricPostProcessor',
+    and helps you select priors with 'FabricTools'.
+License: MIT + file LICENSE
+Depends:
+    R (>= 4.4.0)
+Imports:
+    ape,
+    cli,
+    httr2,
+    parallel,
+    processx,
+    purrr,
+    rlang,
+    stringr,
+    tibble
+Suggests:
+    testthat (>= 3.0.0),
+    withr
+Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.2
+Encoding: UTF-8
+Roxygen: list(markdown = TRUE)
+LazyData: true
