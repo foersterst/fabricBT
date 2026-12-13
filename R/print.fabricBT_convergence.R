@@ -34,24 +34,13 @@ print.fabricBT_convergence <- function(x, ...) {
   ess[body] <- .paint(ess[body], .ess_level(pooled$ESS))
   rhat[body] <- .paint(rhat[body], .rhat_level(pooled$rhat))
   upper[body] <- .paint(upper[body], .rhat_level(pooled$upper_rhat))
-  parameter[1] <- cli::col_cyan(parameter[1])
-  ess[1] <- cli::col_cyan(ess[1])
-  rhat[1] <- cli::col_cyan(rhat[1])
-  upper[1] <- cli::col_cyan(upper[1])
   legend <- paste0(
     cli::col_yellow("Yellow"),
     ": ESS 100 to 200, or R-hat 1.05 to 1.10. ",
     cli::col_red("Red"),
     ": ESS below 100, or R-hat above 1.10."
   )
-  # One call on the cli stream, so console output from the progress bars
-  # can't interleave with the table.
-  cli::cli_verbatim(c(
-    cli::rule(left = header),
-    paste(parameter, ess, rhat, upper, sep = "  "),
-    " ",
-    legend
-  ))
+  .print_table(header, list(parameter, ess, rhat, upper), legend)
   invisible(x)
 }
 
@@ -67,17 +56,6 @@ print.fabricBT_convergence <- function(x, ...) {
   level[!is.na(x) & x < 200] <- "yellow"
   level[!is.na(x) & x < 100] <- "red"
   level
-}
-
-#' Align the cells of one table column
-#'
-#' @param header A string. The column header.
-#' @param values A character vector. The formatted values.
-#' @return A character vector with the header and the values, aligned to the
-#'   right with the same width.
-#' @noRd
-.format_cells <- function(header, values) {
-  format(c(header, values), justify = "right")
 }
 
 #' Colour table cells
