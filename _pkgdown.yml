@@ -1,6 +1,14 @@
 url: https://foersterst.github.io/fabricBT/
 template:
   bootstrap: 5
+  bslib:
+    bg: "#212529" # page background
+    fg: "#dee2e6" # text
+    primary: "#3fb6be" # links and buttons: a lighter teal from your logo
+    navbar-bg: "#13233a" # logo navy
+    code-bg: "#2b3035"
+    table-border-color: "#495057"
+  theme: github-dark # code theme
 
 reference:
 - title: External software

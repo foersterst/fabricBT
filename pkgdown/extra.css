@@ -1,0 +1,7 @@
+/* Full borders on all table cells. The colour comes from table-border-color
+   in _pkgdown.yml. No border on the table itself: pkgdown displays tables as
+   full-width blocks, so a table border would not fit the cells. */
+.table th,
+.table td {
+  border: 1px solid var(--bs-table-border-color);
+}
