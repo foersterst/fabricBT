@@ -12,6 +12,13 @@ FabricPostProcessor.
 - [`set_software_path()`](https://foersterst.github.io/fabricBT/reference/set_software_path.md)
   : Save the folders of the external software
 
+## Priors
+
+- [`tune_beta_prior()`](https://foersterst.github.io/fabricBT/reference/tune_beta_prior.md)
+  : Find a prior for the Fabric betas
+- [`print(`*`<fabricBT_beta_prior>`*`)`](https://foersterst.github.io/fabricBT/reference/print.fabricBT_beta_prior.md)
+  : Show the fits of the beta prior
+
 ## Fit models
 
 - [`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
@@ -27,10 +34,10 @@ FabricPostProcessor.
   : Summarise the log marginal likelihoods of BayesTraits chains
 - [`print(`*`<fabricBT_convergence>`*`)`](https://foersterst.github.io/fabricBT/reference/print.fabricBT_convergence.md)
   : Show the convergence results
-- [`print(`*`<fabricBT_stones>`*`)`](https://foersterst.github.io/fabricBT/reference/print.fabricBT_stones.md)
-  : Show the summary of the log marginal likelihoods
 - [`print(`*`<fabricBT_summary>`*`)`](https://foersterst.github.io/fabricBT/reference/print.fabricBT_summary.md)
   : Show the summary of the parameters
+- [`print(`*`<fabricBT_stones>`*`)`](https://foersterst.github.io/fabricBT/reference/print.fabricBT_stones.md)
+  : Show the summary of the log marginal likelihoods
 
 ## Data
 
