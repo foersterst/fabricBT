@@ -9,6 +9,10 @@ reference:
   - check_software
   - install_software
   - set_software_path
+- title: Priors
+  contents:
+  - tune_beta_prior
+  - print.fabricBT_beta_prior
 - title: Fit models
   contents:
   - fit_fabric
@@ -17,7 +21,9 @@ reference:
   - check_convergence
   - summarise_log
   - summarise_stones
-  - starts_with("print.")
+  - print.fabricBT_convergence
+  - print.fabricBT_summary
+  - print.fabricBT_stones
 - title: Data
   contents:
   - diplocentrus

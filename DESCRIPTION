@@ -13,6 +13,7 @@ Imports:
     ape,
     cli,
     coda,
+    geiger,
     httr2,
     parallel,
     processx,

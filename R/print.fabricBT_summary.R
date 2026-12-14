@@ -35,14 +35,3 @@ print.fabricBT_summary <- function(x, ...) {
   )
   invisible(x)
 }
-
-# Internals --------------------------------------------------------------
-
-#' Format numbers with 4 significant digits
-#'
-#' @param x A numeric vector.
-#' @return A character vector. The function does not use scientific notation.
-#' @noRd
-.format_number <- function(x) {
-  formatC(x, digits = 4, format = "fg")
-}

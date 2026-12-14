@@ -422,72 +422,6 @@ fit_fabric <- function(
   invisible()
 }
 
-#' Check the trait data
-#'
-#' @param data The data frame that the user gave.
-#' @param tree The checked `ape::phylo` tree.
-#' @param call The environment of the function that the error message shows.
-#' @return A data frame with the columns `species` and `trait`.
-#' @noRd
-.check_data <- function(data, tree, call = rlang::caller_env()) {
-  if (!is.data.frame(data) || ncol(data) < 2) {
-    cli::cli_abort(
-      "{.arg data} must be a data frame with 2 or more columns.",
-      call = call
-    )
-  }
-  if (ncol(data) > 2) {
-    cli::cli_inform(
-      "Using the first 2 columns of {.arg data}. The function ignores the other columns."
-    )
-  }
-  data <- data.frame(
-    species = as.character(data[[1]]),
-    trait = data[[2]]
-  )
-  if (!is.numeric(data$trait)) {
-    cli::cli_abort(
-      "The second column of {.arg data} must be numeric.",
-      call = call
-    )
-  }
-  n_na <- sum(is.na(data$trait) | is.na(data$species))
-  if (n_na > 0) {
-    cli::cli_abort(
-      c(
-        "{.arg data} has {n_na} row{?s} with missing values.",
-        "i" = "BayesTraits can't use missing data with local transforms.",
-        "i" = "Remove these species from the data and the tree."
-      ),
-      call = call
-    )
-  }
-  dups <- unique(data$species[duplicated(data$species)])
-  if (length(dups) > 0) {
-    cli::cli_abort(
-      "{.arg data} has duplicate species: {.val {dups}}.",
-      call = call
-    )
-  }
-  not_in_tree <- setdiff(data$species, tree$tip.label)
-  not_in_data <- setdiff(tree$tip.label, data$species)
-  if (length(not_in_tree) > 0 || length(not_in_data) > 0) {
-    cli::cli_abort(
-      c(
-        "The species in {.arg data} and the tips in {.arg tree} must be the same.",
-        "x" = if (length(not_in_tree) > 0) {
-          "{length(not_in_tree)} species not in the tree: {.val {utils::head(not_in_tree, 5)}}"
-        },
-        "x" = if (length(not_in_data) > 0) {
-          "{length(not_in_data)} tip{?s} not in the data: {.val {utils::head(not_in_data, 5)}}"
-        }
-      ),
-      call = call
-    )
-  }
-  data
-}
-
 #' Check that the important output files exist
 #'
 #' @param outputs The tibble that `.list_outputs()` makes.
@@ -617,59 +551,6 @@ fit_fabric <- function(
   priors[intersect(names(priors), names(used)[used])]
 }
 
-#' Check the tree
-#'
-#' @param tree The tree that the user gave.
-#' @param call The environment of the function that the error message shows.
-#' @return The tree in cladewise order.
-#' @noRd
-.check_tree <- function(tree, call = rlang::caller_env()) {
-  if (!inherits(tree, "phylo")) {
-    cli::cli_abort(
-      "{.arg tree} must be a {.cls phylo} object, not {.obj_type_friendly {tree}}.",
-      call = call
-    )
-  }
-  if (is.null(tree$edge.length)) {
-    cli::cli_abort("{.arg tree} must have branch lengths.", call = call)
-  }
-  if (!ape::is.rooted(tree)) {
-    cli::cli_abort("{.arg tree} must be rooted.", call = call)
-  }
-  if (!ape::is.binary(tree)) {
-    cli::cli_abort(
-      c(
-        "{.arg tree} must be fully bifurcating.",
-        "i" = "Resolve the polytomies, for example with {.fn ape::multi2di}."
-      ),
-      call = call
-    )
-  }
-  if (any(tree$edge.length < 0)) {
-    cli::cli_abort("{.arg tree} has negative branch lengths.", call = call)
-  }
-  n_zero <- sum(tree$edge.length == 0)
-  if (n_zero > 0) {
-    cli::cli_warn(c(
-      "{.arg tree} has {n_zero} branch{?es} of length 0.",
-      "i" = "A beta on such a branch has t = 0. Make sure that this is what you want."
-    ))
-  }
-  bad_tips <- tree$tip.label[
-    !stringr::str_detect(tree$tip.label, "^[A-Za-z0-9_.-]+$")
-  ]
-  if (length(bad_tips) > 0) {
-    cli::cli_abort(
-      c(
-        "Tip labels must contain only letters, digits, {.code _}, {.code .} or {.code -}.",
-        "x" = "Problem tip{?s}: {.val {utils::head(bad_tips, 5)}}."
-      ),
-      call = call
-    )
-  }
-  ape::reorder.phylo(tree, "cladewise")
-}
-
 #' Remove the output files of an earlier run
 #'
 #' @param layout The tibble that `.run_layout()` makes.
@@ -758,64 +639,6 @@ fit_fabric <- function(
   its <- suppressWarnings(as.numeric(stringr::str_remove(lines, "\t.*$")))
   its <- its[!is.na(its)]
   if (length(its) == 0) 0 else its[[length(its)]]
-}
-
-#' Calculate the threshold for the beta prior
-#'
-#' The threshold gives one beta a cost of `cost` at the highest point of the
-#' beta prior: `-cost - log(max density)`. The BayesTraits parameters are:
-#' gamma shape scale; weibull scale shape; lognormal zeta sigma; uniform min
-#' max; exp mean.
-#'
-#' @param prior A string. The normalized beta prior.
-#' @param cost A number. The cost of one beta.
-#' @param call The environment of the function that the error message shows.
-#' @return A number. The threshold.
-#' @noRd
-.fabric_beta_threshold <- function(prior, cost, call = rlang::caller_env()) {
-  p <- stringr::str_split_1(prior, " ")
-  dist <- p[[1]]
-  a <- as.numeric(p[[2]])
-  b <- if (length(p) > 2) as.numeric(p[[3]]) else NA_real_
-  no_max <- function() {
-    cli::cli_abort(
-      c(
-        "The beta prior {.val {prior}} has no highest point (shape < 1), so the cost has no threshold.",
-        "i" = "Use a prior with a shape of 1 or more."
-      ),
-      call = call
-    )
-  }
-  log_max <- switch(dist,
-    gamma = {
-      if (a < 1) {
-        no_max()
-      }
-      stats::dgamma((a - 1) * b, shape = a, scale = b, log = TRUE)
-    },
-    weibull = {
-      if (b < 1) {
-        no_max()
-      }
-      stats::dweibull(
-        a * ((b - 1) / b)^(1 / b),
-        shape = b,
-        scale = a,
-        log = TRUE
-      )
-    },
-    lognormal = stats::dlnorm(exp(a - b^2), meanlog = a, sdlog = b, log = TRUE),
-    uniform = -log(b - a),
-    exp = -log(a),
-    cli::cli_abort(
-      c(
-        "Can't calculate the threshold for a {.val {dist}} beta prior.",
-        "i" = "Use a gamma, Weibull, lognormal, uniform or exponential prior."
-      ),
-      call = call
-    )
-  )
-  -cost - log_max
 }
 
 #' Get the name of the model
