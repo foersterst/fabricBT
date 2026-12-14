@@ -1,4 +1,4 @@
-# fabricBT <img src="man/figures/logo.jpg" align="right" height="139" alt="fabricBT logo" />
+# fabricBT <img src="man/figures/logo.png" alt="fabricBT logo" align="right" height="139"/>
 
 fabricBT runs the Fabric model of [BayesTraits](http://www.evolution.reading.ac.uk/BayesTraits.html) from R. It prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.
 
