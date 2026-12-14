@@ -1,4 +1,4 @@
-# fabricBT ![fabricBT logo](reference/figures/logo.jpg)
+# fabricBT
 
 fabricBT runs the Fabric model of
 [BayesTraits](http://www.evolution.reading.ac.uk/BayesTraits.md) from R.
