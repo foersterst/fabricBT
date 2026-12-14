@@ -1,3 +1,14 @@
+# Welcome message
+.onAttach <- function(libname, pkgname) {
+  packageStartupMessage(
+    cli::format_inline(c(
+      "\U0001F9F6 {.pkg frabricBT} {utils::packageVersion(pkgname)} \U0001F9A7 \n",
+      "\U0002705 Visit the package webiste at {.url https://foersterst.github.io/fabricBT/} \n",
+      "\U0001FAB2 Bugs/suggestions: {.url https://github.com/foersterst/fabricBT}"
+    ))
+  )
+}
+
 # Internals --------------------------------------------------------------
 
 #' Get the folder of a software path
