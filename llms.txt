@@ -102,28 +102,28 @@ that you fit.
 
 sewist:
 
-Foerster, S. I. A. (2026). *sewist: R Interface to the Fabric Models of
-‘BayesTraits’*. R package version 0.0.0.9000.
-<https://github.com/foersterst/sewist>
+> Foerster, S. I. A. (2026). *sewist: R Interface to the Fabric Models
+> of BayesTraits*. R package version 0.0.0.9000.
+> <https://github.com/foersterst/sewist>
 
 BayesTraits:
 
-Pagel, M., Meade, A., & Barker, D. (2004). Bayesian Estimation of
-Ancestral Character States on Phylogenies. *Systematic Biology*, 53(5),
-673–684. <https://doi.org/10.1080/10635150490522232>
+> Pagel, M., Meade, A., & Barker, D. (2004). Bayesian Estimation of
+> Ancestral Character States on Phylogenies. *Systematic Biology*,
+> 53(5), 673–684. <https://doi.org/10.1080/10635150490522232>
 
 Fabric model:
 
-Pagel, M., O’Donovan, C., & Meade, A. (2022). General statistical model
-shows that macroevolutionary patterns and processes are consistent with
-Darwinian gradualism. *Nature Communications*, 13(1), 1113.
-<https://doi.org/10.1038/s41467-022-28595-z>
+> Pagel, M., O’Donovan, C., & Meade, A. (2022). General statistical
+> model shows that macroevolutionary patterns and processes are
+> consistent with Darwinian gradualism. *Nature Communications*, 13(1),
+> 1113. <https://doi.org/10.1038/s41467-022-28595-z>
 
 Fabric Regression model:
 
-Pagel, M., & Meade, A. (2025). Trait macroevolution in the presence of
-covariates. *Nature Communications*, 16(1).
-<https://doi.org/10.1038/s41467-025-59836-6>
+> Pagel, M., & Meade, A. (2025). Trait macroevolution in the presence of
+> covariates. *Nature Communications*, 16(1).
+> <https://doi.org/10.1038/s41467-025-59836-6>
 
 # Package index
 
