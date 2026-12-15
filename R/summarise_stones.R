@@ -49,7 +49,7 @@ summarise_stones <- function(stones, print = TRUE) {
   cli::cli_progress_done()
   result <- tibble::new_tibble(
     tibble::tibble(chain = seq_len(n), lml = lml),
-    class = "fabricBT_stones"
+    class = "sewist_stones"
   )
   if (print) {
     print(result)

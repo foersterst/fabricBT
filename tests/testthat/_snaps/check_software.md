@@ -5,8 +5,8 @@
     Message
       x BayesTraits: not found.
       x FabricPostProcessor: not found.
-      i Use `fabricBT::install_software()` to install the missing software.
-      i Or use `fabricBT::set_software_path()` to give the folders.
+      i Use `sewist::install_software()` to install the missing software.
+      i Or use `sewist::set_software_path()` to give the folders.
 
 # .find_program() gives the path or an error
 
@@ -15,7 +15,7 @@
     Condition
       Error:
       ! Can't find FabricPostProcessor.
-      i Run `fabricBT::check_software()` to see the missing software.
-      i Use `fabricBT::install_software()` to install it.
-      i Or use `fabricBT::set_software_path()` to give its folder.
+      i Run `sewist::check_software()` to see the missing software.
+      i Use `sewist::install_software()` to install it.
+      i Or use `sewist::set_software_path()` to give its folder.
 

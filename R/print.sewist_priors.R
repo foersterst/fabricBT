@@ -14,7 +14,7 @@
 #' @return `x`, invisibly.
 #'
 #' @export
-print.fabricBT_priors <- function(x, ...) {
+print.sewist_priors <- function(x, ...) {
   fits <- x$fits
   trend <- x$trend
   n <- nrow(x$branches)

@@ -32,7 +32,7 @@ diplocentrus
 \description{
 The carapace length of 21 species of the scorpion genus \emph{Diplocentrus}, and
 a time-calibrated phylogeny of these species. Use these data to try the
-functions of fabricBT, for example \code{\link[=fit_fabric]{fit_fabric()}}.
+functions of sewist, for example \code{\link[=fit_fabric]{fit_fabric()}}.
 }
 \examples{
 diplocentrus$data

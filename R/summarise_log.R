@@ -85,7 +85,7 @@ summarise_log <- function(
   cli::cli_progress_done()
   result <- structure(
     list(per_chain = per_chain, pooled = pooled),
-    class = "fabricBT_summary",
+    class = "sewist_summary",
     n_chains = n,
     n_samples = nrow(combined),
     interval_type = interval_type,

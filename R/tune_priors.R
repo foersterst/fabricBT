@@ -56,7 +56,7 @@
 #' Pagel et al. (2022) used a normal prior with a standard deviation of 0.1,
 #' and BayesTraits uses a standard deviation of 1. These values do not change
 #' with the units of the trait or the tree. The trend prior of `tune_priors()`
-#' does change with them. It is a method of fabricBT, not of Pagel et al.
+#' does change with them. It is a method of sewist, not of Pagel et al.
 #'
 #' The trend is a change of the trait mean for each unit of time. Over the
 #' depth of the tree, `T`, a trend of `sqrt(sigma^2 / T)` moves the mean as
@@ -172,7 +172,7 @@ tune_priors <- function(
       branches = branches,
       densities = densities
     ),
-    class = "fabricBT_priors",
+    class = "sewist_priors",
     cost = cost
   )
   if (print) {

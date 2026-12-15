@@ -18,8 +18,8 @@ invisibly.
 }
 \description{
 \code{set_software_path()} saves the folder of one or more software packages
-that fabricBT uses. Use it when the software is already on your computer.
-fabricBT keeps the folders in a configuration file, so you do this step
+that sewist uses. Use it when the software is already on your computer.
+sewist keeps the folders in a configuration file, so you do this step
 one time only.
 
 Each folder must contain all the programs of its software package. You can

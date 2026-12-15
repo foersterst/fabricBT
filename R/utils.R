@@ -2,9 +2,9 @@
 .onAttach <- function(libname, pkgname) {
   packageStartupMessage(
     cli::format_inline(c(
-      "\U0001F9F6 {.pkg fabricBT} {utils::packageVersion(pkgname)} \U0001F9A7 \n",
-      "\U0002705 Visit the package website at {.url https://foersterst.github.io/fabricBT/} \n",
-      "\U0001FAB2 Bugs/suggestions: {.url https://github.com/foersterst/fabricBT}"
+      "\U0001F9F6 {.pkg sewist} {utils::packageVersion(pkgname)} \U0001F9A7 \n",
+      "\U0002705 Visit the package website at {.url https://foersterst.github.io/sewist/} \n",
+      "\U0001FAB2 Bugs/suggestions: {.url https://github.com/foersterst/sewist}"
     ))
   )
 }
@@ -229,13 +229,13 @@
   data
 }
 
-#' Get the path of the fabricBT configuration file
+#' Get the path of the sewist configuration file
 #'
 #' @return A string. The path of `software.dcf` in the user configuration
-#'   folder of fabricBT.
+#'   folder of sewist.
 #' @noRd
 .config_file <- function() {
-  file.path(tools::R_user_dir("fabricBT", "config"), "software.dcf")
+  file.path(tools::R_user_dir("sewist", "config"), "software.dcf")
 }
 
 #' Calculate the threshold for the beta prior
@@ -312,9 +312,9 @@
     cli::cli_abort(
       c(
         "Can't find {.field {label}}.",
-        "i" = "Run {.run fabricBT::check_software()} to see the missing software.",
-        "i" = "Use {.run fabricBT::install_software()} to install it.",
-        "i" = "Or use {.fn fabricBT::set_software_path} to give its folder."
+        "i" = "Run {.run sewist::check_software()} to see the missing software.",
+        "i" = "Use {.run sewist::install_software()} to install it.",
+        "i" = "Or use {.fn sewist::set_software_path} to give its folder."
       ),
       call = call
     )
@@ -325,7 +325,7 @@
 #' Find the folder of one software package
 #'
 #' The function looks in four places, in this order: the R option
-#' `fabricBT.<software>`, the environment variable `FABRICBT_<SOFTWARE>`, the
+#' `sewist.<software>`, the environment variable `SEWIST_<SOFTWARE>`, the
 #' configuration file, and the system `PATH`. It uses the first folder that
 #' has all the programs of the software package.
 #'
@@ -339,8 +339,8 @@
   programs <- table$programs[[match(software, table$software)]]
   on_path <- Sys.which(programs[[1]])
   candidates <- c(
-    option = getOption(paste0("fabricBT.", software), ""),
-    envvar = Sys.getenv(paste0("FABRICBT_", toupper(software))),
+    option = getOption(paste0("sewist.", software), ""),
+    envvar = Sys.getenv(paste0("SEWIST_", toupper(software))),
     config = .read_config()[[software]] %||% "",
     path = if (nzchar(on_path)) dirname(on_path) else ""
   )

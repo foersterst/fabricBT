@@ -1,22 +1,22 @@
-# fabricBT <img src="man/figures/logo.png" alt="fabricBT logo" align="right" height="139"/>
+# sewist <img src="man/figures/logo.png" alt="sewist logo" align="right" height="139"/>
 
-fabricBT runs the Fabric model of [BayesTraits](http://www.evolution.reading.ac.uk/BayesTraits.html) from R. It checks the data, helps you choose priors, prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.
+sewist runs the Fabric model of [BayesTraits](http://www.evolution.reading.ac.uk/BayesTraits.html) from R. It checks the data, helps you choose priors, prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.
 
 ## Installation
 
-Install fabricBT from GitHub with pak:
+Install sewist from GitHub with pak:
 
 ``` r
 # install.packages("pak")
-pak::pak("foersterst/fabricBT")
+pak::pak("foersterst/sewist")
 ```
 
-fabricBT uses two external programs: BayesTraits V5 and FabricPostProcessor. Install them one time with:
+sewist uses two external programs: BayesTraits V5 and FabricPostProcessor. Install them one time with:
 
 ``` r
-library(fabricBT)
+library(sewist)
 
-check_software() # shows which programs fabricBT can find
+check_software() # shows which programs sewist can find
 install_software() # downloads the missing programs
 ```
 
@@ -77,4 +77,24 @@ summarise_stones(fit$path[fit$file == "Stones"])
 
 See Table 1 in Pagel et al. ([2022](https://www.nature.com/articles/s41467-022-28595-z)) for an example.
 
-Visit the [package website](https://foersterst.github.io/fabricBT/), or my [personal website](https://foersterst.github.io) for more.
+Visit the [package website](https://foersterst.github.io/sewist/), or my [personal website](https://foersterst.github.io) for more.
+
+## Citation
+
+If you use sewist, please cite the package, BayesTraits and the model that you fit.
+
+sewist:
+
+Foerster, S. I. A. (2026). *sewist: Run the Fabric and Fabric Regression Models of 'BayesTraits'*. R package version 0.0.0.9000. <https://github.com/foersterst/sewist>
+
+BayesTraits:
+
+Pagel, M., Meade, A., & Barker, D. (2004). Bayesian Estimation of Ancestral Character States on Phylogenies. *Systematic Biology*, 53(5), 673–684. <https://doi.org/10.1080/10635150490522232>
+
+Fabric model:
+
+Pagel, M., O'Donovan, C., & Meade, A. (2022). General statistical model shows that macroevolutionary patterns and processes are consistent with Darwinian gradualism. *Nature Communications*, 13(1), 1113. <https://doi.org/10.1038/s41467-022-28595-z>
+
+Fabric Regression model:
+
+Pagel, M., & Meade, A. (2025). Trait macroevolution in the presence of covariates. *Nature Communications*, 16(1). <https://doi.org/10.1038/s41467-025-59836-6>

@@ -12,7 +12,7 @@
 #' @return `x`, invisibly.
 #'
 #' @export
-print.fabricBT_summary <- function(x, ...) {
+print.sewist_summary <- function(x, ...) {
   pooled <- x$pooled
   n_chains <- attr(x, "n_chains")
   n_samples <- attr(x, "n_samples")

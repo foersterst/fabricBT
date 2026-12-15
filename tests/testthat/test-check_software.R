@@ -9,8 +9,8 @@ test_that("check_software() reports missing software", {
 test_that("check_software() finds software in options and env vars", {
   skip_on_os("windows")
   root <- local_software()
-  withr::local_options(fabricBT.bayestraits = "bt")
-  withr::local_envvar(FABRICBT_POST_PROCESSOR = "pp")
+  withr::local_options(sewist.bayestraits = "bt")
+  withr::local_envvar(SEWIST_POST_PROCESSOR = "pp")
 
   result <- check_software() |> suppressMessages()
   expect_equal(result$found, c(TRUE, TRUE))
@@ -42,7 +42,7 @@ test_that("check_software() skips folders with missing programs", {
   skip_on_os("windows")
   local_software()
   file.remove("pp/CombineFabric")
-  withr::local_options(fabricBT.post_processor = "pp")
+  withr::local_options(sewist.post_processor = "pp")
 
   result <- check_software() |> suppressMessages()
   expect_equal(result$found[[2]], FALSE)
@@ -53,7 +53,7 @@ test_that(".find_program() gives the path or an error", {
   root <- local_software()
 
   expect_snapshot(.find_program("CombineFabric"), error = TRUE)
-  withr::local_options(fabricBT.post_processor = "pp")
+  withr::local_options(sewist.post_processor = "pp")
   expect_equal(
     .find_program("CombineFabric"),
     file.path(root, "pp", "CombineFabric")

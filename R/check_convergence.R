@@ -76,7 +76,7 @@ check_convergence <- function(logfile, print = TRUE) {
   cli::cli_progress_done()
   result <- structure(
     list(per_chain = purrr::list_rbind(per_chain), pooled = pooled),
-    class = "fabricBT_convergence",
+    class = "sewist_convergence",
     n_samples = n_keep
   )
   if (print) {

@@ -1,4 +1,4 @@
-url: https://foersterst.github.io/fabricBT/
+url: https://foersterst.github.io/sewist/
 template:
   bootstrap: 5
   bslib:
@@ -23,7 +23,7 @@ reference:
 - title: Priors
   contents:
   - tune_priors
-  - print.fabricBT_priors
+  - print.sewist_priors
 - title: Fit models
   contents:
   - fit_fabric
@@ -32,9 +32,9 @@ reference:
   - check_convergence
   - summarise_log
   - summarise_stones
-  - print.fabricBT_convergence
-  - print.fabricBT_summary
-  - print.fabricBT_stones
+  - print.sewist_convergence
+  - print.sewist_summary
+  - print.sewist_stones
 - title: Data
   contents:
   - diplocentrus

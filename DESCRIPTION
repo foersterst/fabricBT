@@ -1,4 +1,4 @@
-Package: fabricBT
+Package: sewist
 Title: Run the Fabric and Fabric Regression Models of 'BayesTraits'
 Version: 0.0.0.9000
 Authors@R:
@@ -30,5 +30,5 @@ Config/roxygen2/version: 8.1.2
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 LazyData: true
-URL: https://foersterst.github.io/fabricBT/, https://github.com/foersterst/fabricBT
-BugReports: https://github.com/foersterst/fabricBT/issues
+URL: https://foersterst.github.io/sewist/, https://github.com/foersterst/sewist
+BugReports: https://github.com/foersterst/sewist/issues

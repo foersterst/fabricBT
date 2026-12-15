@@ -1,0 +1,55 @@
+bibentry(
+  bibtype = "Manual",
+  header = "To cite sewist, BayesTraits and the model that you fit, please use:",
+  title = paste0("{sewist}: ", meta$Title),
+  author = person(c("Stenio", "I.", "A."), "Foerster"),
+  year = "2026",
+  note = paste("R package version", meta$Version),
+  url = "https://github.com/foersterst/sewist"
+)
+
+bibentry(
+  bibtype = "Article",
+  title = "Bayesian Estimation of Ancestral Character States on Phylogenies",
+  author = c(
+    person("M.", "Pagel"),
+    person("A.", "Meade"),
+    person("D.", "Barker")
+  ),
+  journal = "Systematic Biology",
+  year = "2004",
+  volume = "53",
+  number = "5",
+  pages = "673--684",
+  doi = "10.1080/10635150490522232"
+)
+
+bibentry(
+  bibtype = "Article",
+  title = paste(
+    "General statistical model shows that macroevolutionary patterns and",
+    "processes are consistent with {Darwinian} gradualism"
+  ),
+  author = c(
+    person("M.", "Pagel"),
+    person("C.", "O'Donovan"),
+    person("A.", "Meade")
+  ),
+  journal = "Nature Communications",
+  year = "2022",
+  volume = "13",
+  number = "1",
+  pages = "1113",
+  doi = "10.1038/s41467-022-28595-z"
+)
+
+bibentry(
+  bibtype = "Article",
+  title = "Trait macroevolution in the presence of covariates",
+  author = c(person("M.", "Pagel"), person("A.", "Meade")),
+  journal = "Nature Communications",
+  year = "2025",
+  volume = "16",
+  number = "1",
+  doi = "10.1038/s41467-025-59836-6"
+)

@@ -6,7 +6,7 @@
 \usage{
 install_software(
   software = c("bayestraits", "post_processor"),
-  dir = tools::R_user_dir("fabricBT", "data"),
+  dir = tools::R_user_dir("sewist", "data"),
   force = FALSE
 )
 }
@@ -17,7 +17,7 @@ function installs both.}
 
 \item{dir}{A string. The folder for the software. The function makes the
 folder if it does not exist. By default, the function uses the user data
-folder of fabricBT (see \code{\link[tools:R_user_dir]{tools::R_user_dir()}}).}
+folder of sewist (see \code{\link[tools:R_user_dir]{tools::R_user_dir()}}).}
 
 \item{force}{\code{TRUE} or \code{FALSE}. If \code{TRUE}, the function installs the
 software again, also when it can find the software.}
@@ -28,7 +28,7 @@ invisibly.
 }
 \description{
 \code{install_software()} downloads the official builds of the software that
-fabricBT uses, and saves their folders with \code{\link[=set_software_path]{set_software_path()}}. The
+sewist uses, and saves their folders with \code{\link[=set_software_path]{set_software_path()}}. The
 function selects the build for your operating system and processor. It
 supports Windows (x64), Linux (x64) and macOS (Apple silicon and Intel).
 

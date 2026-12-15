@@ -15,7 +15,7 @@
 #' @return `x`, invisibly.
 #'
 #' @export
-print.fabricBT_stones <- function(x, ...) {
+print.sewist_stones <- function(x, ...) {
   if (!all(c("chain", "lml") %in% names(x)) || nrow(x) == 0) {
     return(NextMethod())
   }

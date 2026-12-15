@@ -15,7 +15,7 @@
 #' @return `x`, invisibly.
 #'
 #' @export
-print.fabricBT_convergence <- function(x, ...) {
+print.sewist_convergence <- function(x, ...) {
   pooled <- x$pooled
   n_chains <- length(unique(x$per_chain$chain))
   n_samples <- attr(x, "n_samples")

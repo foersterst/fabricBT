@@ -20,7 +20,7 @@ software packages.
 }
 }
 \description{
-\code{check_software()} finds the two software packages that fabricBT uses:
+\code{check_software()} finds the two software packages that sewist uses:
 \itemize{
 \item BayesTraits V5 (\code{BayesTraitsV5}).
 \item FabricPostProcessor (\code{FabricPostProcessor} and \code{CombineFabric}).
@@ -32,9 +32,9 @@ The function shows the status of each software package in the console.
 Each software package is a folder that contains its programs. The function
 looks for each folder in these places, in this order:
 \enumerate{
-\item The R option \code{fabricBT.bayestraits} or \code{fabricBT.post_processor}.
-\item The environment variable \code{FABRICBT_BAYESTRAITS} or
-\code{FABRICBT_POST_PROCESSOR}.
+\item The R option \code{sewist.bayestraits} or \code{sewist.post_processor}.
+\item The environment variable \code{SEWIST_BAYESTRAITS} or
+\code{SEWIST_POST_PROCESSOR}.
 \item The folders that you saved with \code{\link[=set_software_path]{set_software_path()}}.
 \item The system \code{PATH}.
 }

@@ -1,4 +1,4 @@
 library(testthat)
-library(fabricBT)
+library(sewist)
 
-test_check("fabricBT")
+test_check("sewist")

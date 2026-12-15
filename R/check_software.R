@@ -1,7 +1,7 @@
 #' Check the external software
 #'
 #' @description
-#' `check_software()` finds the two software packages that fabricBT uses:
+#' `check_software()` finds the two software packages that sewist uses:
 #'
 #' * BayesTraits V5 (`BayesTraitsV5`).
 #' * FabricPostProcessor (`FabricPostProcessor` and `CombineFabric`).
@@ -12,9 +12,9 @@
 #' Each software package is a folder that contains its programs. The function
 #' looks for each folder in these places, in this order:
 #'
-#' 1. The R option `fabricBT.bayestraits` or `fabricBT.post_processor`.
-#' 2. The environment variable `FABRICBT_BAYESTRAITS` or
-#'    `FABRICBT_POST_PROCESSOR`.
+#' 1. The R option `sewist.bayestraits` or `sewist.post_processor`.
+#' 2. The environment variable `SEWIST_BAYESTRAITS` or
+#'    `SEWIST_POST_PROCESSOR`.
 #' 3. The folders that you saved with [set_software_path()].
 #' 4. The system `PATH`.
 #'
@@ -121,10 +121,10 @@ check_software <- function() {
   }
   if (!all(result$found)) {
     cli::cli_alert_info(
-      "Use {.run fabricBT::install_software()} to install the missing software."
+      "Use {.run sewist::install_software()} to install the missing software."
     )
     cli::cli_alert_info(
-      "Or use {.fn fabricBT::set_software_path} to give the folders."
+      "Or use {.fn sewist::set_software_path} to give the folders."
     )
   }
   invisible()

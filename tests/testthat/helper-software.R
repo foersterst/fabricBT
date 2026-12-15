@@ -5,13 +5,13 @@ local_software <- function(env = parent.frame()) {
   withr::local_envvar(
     R_USER_CONFIG_DIR = file.path(root, "config"),
     PATH = file.path(root, "empty"),
-    FABRICBT_BAYESTRAITS = NA,
-    FABRICBT_POST_PROCESSOR = NA,
+    SEWIST_BAYESTRAITS = NA,
+    SEWIST_POST_PROCESSOR = NA,
     .local_envir = env
   )
   withr::local_options(
-    fabricBT.bayestraits = NULL,
-    fabricBT.post_processor = NULL,
+    sewist.bayestraits = NULL,
+    sewist.post_processor = NULL,
     .local_envir = env
   )
   fake_programs("bt", "BayesTraitsV5", 'echo "BayesTraits V5.0.4 (Oct 21 2025)"')

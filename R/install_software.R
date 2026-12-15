@@ -2,7 +2,7 @@
 #'
 #' @description
 #' `install_software()` downloads the official builds of the software that
-#' fabricBT uses, and saves their folders with [set_software_path()]. The
+#' sewist uses, and saves their folders with [set_software_path()]. The
 #' function selects the build for your operating system and processor. It
 #' supports Windows (x64), Linux (x64) and macOS (Apple silicon and Intel).
 #'
@@ -14,7 +14,7 @@
 #'   function installs both.
 #' @param dir A string. The folder for the software. The function makes the
 #'   folder if it does not exist. By default, the function uses the user data
-#'   folder of fabricBT (see [tools::R_user_dir()]).
+#'   folder of sewist (see [tools::R_user_dir()]).
 #' @param force `TRUE` or `FALSE`. If `TRUE`, the function installs the
 #'   software again, also when it can find the software.
 #'
@@ -48,7 +48,7 @@
 #' }
 install_software <- function(
   software = c("bayestraits", "post_processor"),
-  dir = tools::R_user_dir("fabricBT", "data"),
+  dir = tools::R_user_dir("sewist", "data"),
   force = FALSE
 ) {
   software <- rlang::arg_match(software, multiple = TRUE)
@@ -73,7 +73,7 @@ install_software <- function(
     if (any(found)) {
       labels <- table$label[match(software[found], table$software)]
       cli::cli_alert_info(
-        "Skipped {.field {labels}}: fabricBT can find {?it/them} already."
+        "Skipped {.field {labels}}: sewist can find {?it/them} already."
       )
       cli::cli_alert_info(
         "Use {.code force = TRUE} to install {cli::qty(length(labels))}{?it/them} again."
@@ -113,7 +113,7 @@ install_software <- function(
       c(
         "There is no official build for this computer ({sysname}, {machine}).",
         "i" = "Install the software manually.",
-        "i" = "Then use {.fn fabricBT::set_software_path} to give its folders."
+        "i" = "Then use {.fn sewist::set_software_path} to give its folders."
       ),
       call = call
     )
@@ -141,7 +141,7 @@ install_software <- function(
         c(
           "Can't download {.field {label}}.",
           "i" = "Make sure that you have an internet connection.",
-          "i" = "If the URL changed, tell the maintainer of fabricBT."
+          "i" = "If the URL changed, tell the maintainer of sewist."
         ),
         parent = e,
         call = call
@@ -211,7 +211,7 @@ install_software <- function(
 #' @return A string. The normalized folder of the software package.
 #' @noRd
 .unpack_archive <- function(archive, software, dir, call = rlang::caller_env()) {
-  staging <- tempfile("fabricBT-")
+  staging <- tempfile("sewist-")
   on.exit(unlink(staging, recursive = TRUE))
   if (endsWith(archive, ".zip")) {
     utils::unzip(archive, exdir = staging)
