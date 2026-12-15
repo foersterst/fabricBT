@@ -89,7 +89,7 @@ sewist:
 
 BayesTraits:
 
-> Pagel, M., Meade, A., & Barker, D. (2004). Bayesian Estimation of Ancestral Character States on Phylogenies. *Systematic Biology*, 53(5), 673–684. <https://doi.org/10.1080/10635150490522232>
+> Pagel, M., Meade, A., & Barker, D. (2004). Bayesian estimation of ancestral character states on phylogenies. *Systematic Biology*, 53(5), 673–684. <https://doi.org/10.1080/10635150490522232>
 
 Fabric model:
 
