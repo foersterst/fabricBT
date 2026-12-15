@@ -11,9 +11,6 @@
 #' that program.
 #'
 #' @param bayestraits A string. The folder that contains `BayesTraitsV5`.
-#' @param fabric_tools A string. The folder that contains
-#'   `FabricUniversalPrior`, `GetTerminalBranchLength` and
-#'   `PruneToUniqueData`.
 #' @param post_processor A string. The folder that contains
 #'   `FabricPostProcessor` and `CombineFabric`.
 #'
@@ -35,25 +32,22 @@
 #' \dontrun{
 #' set_software_path(
 #'   bayestraits = "~/software/BayesTraitsV5.0.4-macOS-universal",
-#'   fabric_tools = "~/software/FabricToolsV1.0.0-OSX-ARM",
 #'   post_processor = "~/software/FabricPostProcessorV1.1-OSX-ARM"
 #' )
 #' }
 set_software_path <- function(
   bayestraits = NULL,
-  fabric_tools = NULL,
   post_processor = NULL
 ) {
   paths <- list(
     bayestraits = bayestraits,
-    fabric_tools = fabric_tools,
     post_processor = post_processor
   )
   paths <- Filter(Negate(is.null), paths)
   if (length(paths) == 0) {
     cli::cli_abort(c(
       "You must give the folder of one or more software packages.",
-      "i" = "Use {.arg bayestraits}, {.arg fabric_tools} or {.arg post_processor}."
+      "i" = "Use {.arg bayestraits} or {.arg post_processor}."
     ))
   }
   cli::cli_progress_bar("Checking folders", total = length(paths))

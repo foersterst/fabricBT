@@ -4,7 +4,6 @@
       result <- check_software()
     Message
       x BayesTraits: not found.
-      x FabricTools: not found.
       x FabricPostProcessor: not found.
       i Use `fabricBT::install_software()` to install the missing software.
       i Or use `fabricBT::set_software_path()` to give the folders.

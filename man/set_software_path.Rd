@@ -4,18 +4,10 @@
 \alias{set_software_path}
 \title{Save the folders of the external software}
 \usage{
-set_software_path(
-  bayestraits = NULL,
-  fabric_tools = NULL,
-  post_processor = NULL
-)
+set_software_path(bayestraits = NULL, post_processor = NULL)
 }
 \arguments{
 \item{bayestraits}{A string. The folder that contains \code{BayesTraitsV5}.}
-
-\item{fabric_tools}{A string. The folder that contains
-\code{FabricUniversalPrior}, \code{GetTerminalBranchLength} and
-\code{PruneToUniqueData}.}
 
 \item{post_processor}{A string. The folder that contains
 \code{FabricPostProcessor} and \code{CombineFabric}.}
@@ -46,7 +38,6 @@ priority over the saved folders.
 \dontrun{
 set_software_path(
   bayestraits = "~/software/BayesTraitsV5.0.4-macOS-universal",
-  fabric_tools = "~/software/FabricToolsV1.0.0-OSX-ARM",
   post_processor = "~/software/FabricPostProcessorV1.1-OSX-ARM"
 )
 }

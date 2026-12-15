@@ -2,8 +2,8 @@
 .onAttach <- function(libname, pkgname) {
   packageStartupMessage(
     cli::format_inline(c(
-      "\U0001F9F6 {.pkg frabricBT} {utils::packageVersion(pkgname)} \U0001F9A7 \n",
-      "\U0002705 Visit the package webiste at {.url https://foersterst.github.io/fabricBT/} \n",
+      "\U0001F9F6 {.pkg fabricBT} {utils::packageVersion(pkgname)} \U0001F9A7 \n",
+      "\U0002705 Visit the package website at {.url https://foersterst.github.io/fabricBT/} \n",
       "\U0001FAB2 Bugs/suggestions: {.url https://github.com/foersterst/fabricBT}"
     ))
   )
@@ -21,72 +21,6 @@
     return(dirname(path))
   }
   path
-}
-
-#' Check the trait data
-#'
-#' @param data The data frame that the user gave.
-#' @param tree The checked `ape::phylo` tree.
-#' @param call The environment of the function that the error message shows.
-#' @return A data frame with the columns `species` and `trait`.
-#' @noRd
-.check_data <- function(data, tree, call = rlang::caller_env()) {
-  if (!is.data.frame(data) || ncol(data) < 2) {
-    cli::cli_abort(
-      "{.arg data} must be a data frame with 2 or more columns.",
-      call = call
-    )
-  }
-  if (ncol(data) > 2) {
-    cli::cli_inform(
-      "Using the first 2 columns of {.arg data}. The function ignores the other columns."
-    )
-  }
-  data <- data.frame(
-    species = as.character(data[[1]]),
-    trait = data[[2]]
-  )
-  if (!is.numeric(data$trait)) {
-    cli::cli_abort(
-      "The second column of {.arg data} must be numeric.",
-      call = call
-    )
-  }
-  n_na <- sum(is.na(data$trait) | is.na(data$species))
-  if (n_na > 0) {
-    cli::cli_abort(
-      c(
-        "{.arg data} has {n_na} row{?s} with missing values.",
-        "i" = "BayesTraits can't use missing data with local transforms.",
-        "i" = "Remove these species from the data and the tree."
-      ),
-      call = call
-    )
-  }
-  dups <- unique(data$species[duplicated(data$species)])
-  if (length(dups) > 0) {
-    cli::cli_abort(
-      "{.arg data} has duplicate species: {.val {dups}}.",
-      call = call
-    )
-  }
-  not_in_tree <- setdiff(data$species, tree$tip.label)
-  not_in_data <- setdiff(tree$tip.label, data$species)
-  if (length(not_in_tree) > 0 || length(not_in_data) > 0) {
-    cli::cli_abort(
-      c(
-        "The species in {.arg data} and the tips in {.arg tree} must be the same.",
-        "x" = if (length(not_in_tree) > 0) {
-          "{length(not_in_tree)} species not in the tree: {.val {utils::head(not_in_tree, 5)}}"
-        },
-        "x" = if (length(not_in_data) > 0) {
-          "{length(not_in_data)} tip{?s} not in the data: {.val {utils::head(not_in_data, 5)}}"
-        }
-      ),
-      call = call
-    )
-  }
-  data
 }
 
 #' Check that an argument contains the paths of files that exist
@@ -232,6 +166,67 @@
     )
   }
   invisible()
+}
+
+#' Check the format of the data and code the missing values as NA
+#'
+#' @param data The data frame that the user gave.
+#' @param call The environment of the function that the error message shows.
+#' @return The data frame, with the species as character and the traits as
+#'   numeric columns. The BayesTraits codes for missing values are `NA`.
+#' @noRd
+.clean_data <- function(data, call = rlang::caller_env()) {
+  if (!is.data.frame(data) || ncol(data) < 2) {
+    cli::cli_abort(
+      "{.arg data} must be a data frame with 2 or more columns.",
+      call = call
+    )
+  }
+  data[[1]] <- as.character(data[[1]])
+  if (anyNA(data[[1]])) {
+    cli::cli_abort(
+      "The first column of {.arg data} must contain a name for each species.",
+      call = call
+    )
+  }
+  for (i in seq_along(data)[-1]) {
+    x <- data[[i]]
+    if (is.character(x)) {
+      x <- stringr::str_trim(x)
+      x[x %in% c("-", "*", "?", "", "NA")] <- NA
+      x <- suppressWarnings(as.numeric(x))
+      bad <- !is.na(data[[i]]) & is.na(x) &
+        !stringr::str_trim(data[[i]]) %in% c("-", "*", "?", "", "NA")
+      if (any(bad)) {
+        col <- names(data)[[i]]
+        cli::cli_abort(
+          c(
+            "The column {.field {col}} of {.arg data} must be numeric.",
+            "x" = "Values that are not numbers: {.val {unique(data[[i]][bad])}}."
+          ),
+          call = call
+        )
+      }
+    } else if (!is.numeric(x)) {
+      col <- names(data)[[i]]
+      cli::cli_abort(
+        "The column {.field {col}} of {.arg data} must be numeric, not {.obj_type_friendly {x}}.",
+        call = call
+      )
+    }
+    data[[i]] <- x
+  }
+  dups <- unique(data[[1]][duplicated(data[[1]])])
+  if (length(dups) > 0) {
+    cli::cli_abort(
+      c(
+        "{.arg data} has duplicate species: {.val {dups}}.",
+        "i" = "Keep one row for each species."
+      ),
+      call = call
+    )
+  }
+  data
 }
 
 #' Get the path of the fabricBT configuration file
@@ -503,14 +498,64 @@
 #' @noRd
 .software_table <- function() {
   tibble::tibble(
-    software = c("bayestraits", "fabric_tools", "post_processor"),
-    label = c("BayesTraits", "FabricTools", "FabricPostProcessor"),
+    software = c("bayestraits", "post_processor"),
+    label = c("BayesTraits", "FabricPostProcessor"),
     programs = list(
       "BayesTraitsV5",
-      c("FabricUniversalPrior", "GetTerminalBranchLength", "PruneToUniqueData"),
       c("FabricPostProcessor", "CombineFabric")
     )
   )
+}
+
+#' Validate the trait data for a model function
+#'
+#' The function does not change the data. It stops with an error if the data
+#' are not ready, and points to [check_data()], which can fix them. It uses
+#' only the first two columns of `data`.
+#'
+#' @param data The data frame that the user gave.
+#' @param tree The checked `ape::phylo` tree.
+#' @param call The environment of the function that the error message shows.
+#' @return A data frame with the columns `species` and `trait`.
+#' @noRd
+.validate_data <- function(data, tree, call = rlang::caller_env()) {
+  if (is.data.frame(data) && ncol(data) > 2) {
+    cli::cli_inform(
+      "Using the first 2 columns of {.arg data}. The function ignores the other columns."
+    )
+    data <- data[1:2]
+  }
+  data <- .clean_data(data, call = call)
+  data <- data.frame(species = data[[1]], trait = data[[2]])
+  missing <- data$species[is.na(data$trait)]
+  if (length(missing) > 0) {
+    cli::cli_abort(
+      c(
+        "{.arg data} has {length(missing)} species with missing values: {.val {utils::head(missing, 5)}}.",
+        "i" = "Models with betas or scalars can't use missing data.",
+        "i" = "Use {.fn check_data} to remove these species from the data and the tree."
+      ),
+      call = call
+    )
+  }
+  not_in_tree <- setdiff(data$species, tree$tip.label)
+  not_in_data <- setdiff(tree$tip.label, data$species)
+  if (length(not_in_tree) > 0 || length(not_in_data) > 0) {
+    cli::cli_abort(
+      c(
+        "The species in {.arg data} and the tips in {.arg tree} must be the same.",
+        "x" = if (length(not_in_tree) > 0) {
+          "{length(not_in_tree)} species not in the tree: {.val {utils::head(not_in_tree, 5)}}"
+        },
+        "x" = if (length(not_in_data) > 0) {
+          "{length(not_in_data)} tip{?s} not in the data: {.val {utils::head(not_in_data, 5)}}"
+        },
+        "i" = "Use {.fn check_data} to make them the same."
+      ),
+      call = call
+    )
+  }
+  data
 }
 
 #' Find the parameters that change during the chains

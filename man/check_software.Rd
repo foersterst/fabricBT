@@ -20,11 +20,9 @@ software packages.
 }
 }
 \description{
-\code{check_software()} finds the three software packages that fabricBT uses:
+\code{check_software()} finds the two software packages that fabricBT uses:
 \itemize{
 \item BayesTraits V5 (\code{BayesTraitsV5}).
-\item FabricTools (\code{FabricUniversalPrior}, \code{GetTerminalBranchLength} and
-\code{PruneToUniqueData}).
 \item FabricPostProcessor (\code{FabricPostProcessor} and \code{CombineFabric}).
 }
 
@@ -34,10 +32,9 @@ The function shows the status of each software package in the console.
 Each software package is a folder that contains its programs. The function
 looks for each folder in these places, in this order:
 \enumerate{
-\item The R option \code{fabricBT.bayestraits}, \code{fabricBT.fabric_tools} or
-\code{fabricBT.post_processor}.
-\item The environment variable \code{FABRICBT_BAYESTRAITS}, \code{FABRICBT_FABRIC_TOOLS}
-or \code{FABRICBT_POST_PROCESSOR}.
+\item The R option \code{fabricBT.bayestraits} or \code{fabricBT.post_processor}.
+\item The environment variable \code{FABRICBT_BAYESTRAITS} or
+\code{FABRICBT_POST_PROCESSOR}.
 \item The folders that you saved with \code{\link[=set_software_path]{set_software_path()}}.
 \item The system \code{PATH}.
 }

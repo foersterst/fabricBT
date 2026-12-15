@@ -5,15 +5,15 @@
 \title{Install the external software}
 \usage{
 install_software(
-  software = c("bayestraits", "fabric_tools", "post_processor"),
+  software = c("bayestraits", "post_processor"),
   dir = tools::R_user_dir("fabricBT", "data"),
   force = FALSE
 )
 }
 \arguments{
 \item{software}{A character vector. The software packages to install. Use
-one or more of \code{"bayestraits"}, \code{"fabric_tools"} and \code{"post_processor"}.
-By default, the function installs all three.}
+one or both of \code{"bayestraits"} and \code{"post_processor"}. By default, the
+function installs both.}
 
 \item{dir}{A string. The folder for the software. The function makes the
 folder if it does not exist. By default, the function uses the user data
@@ -39,13 +39,11 @@ By default, the function does not install a software package that
 The function downloads these versions:
 \itemize{
 \item BayesTraits V5.0.4.
-\item FabricTools V1.0.0.
 \item FabricPostProcessor V1.1.0.
 }
 
 The downloads come from the BayesTraits website of the University of
-Reading. The FabricTools and FabricPostProcessor downloads are large (80 to
-215 MB each).
+Reading. The FabricPostProcessor download is large (80 to 145 MB).
 
 Each software package goes into its own folder in \code{dir}. If that folder
 exists, the function replaces it.

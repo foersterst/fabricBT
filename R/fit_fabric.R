@@ -234,7 +234,7 @@ fit_fabric <- function(
   }
 
   tree <- .check_tree(tree)
-  data <- .check_data(data, tree)
+  data <- .validate_data(data, tree)
   priors <- .check_priors(priors, betas = betas, scalars = scalars, trend = trend)
   beta_threshold <- NA_real_
   if (betas) {
@@ -524,7 +524,8 @@ fit_fabric <- function(
   if (trend && is.null(priors$trend)) {
     priors$trend <- "normal 0 1"
     cli::cli_inform(c(
-      "i" = "Using the BayesTraits default prior for the trend, {.val normal 0 1}."
+      "i" = "Using the BayesTraits default prior for the trend, {.val normal 0 1}.",
+      "i" = "Use {.fn tune_priors} to find a trend prior that fits the scale of your data."
     ))
   }
   for (nm in names(used)[used]) {

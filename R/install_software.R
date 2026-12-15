@@ -10,8 +10,8 @@
 #' [check_software()] can find.
 #'
 #' @param software A character vector. The software packages to install. Use
-#'   one or more of `"bayestraits"`, `"fabric_tools"` and `"post_processor"`.
-#'   By default, the function installs all three.
+#'   one or both of `"bayestraits"` and `"post_processor"`. By default, the
+#'   function installs both.
 #' @param dir A string. The folder for the software. The function makes the
 #'   folder if it does not exist. By default, the function uses the user data
 #'   folder of fabricBT (see [tools::R_user_dir()]).
@@ -22,12 +22,10 @@
 #' The function downloads these versions:
 #'
 #' * BayesTraits V5.0.4.
-#' * FabricTools V1.0.0.
 #' * FabricPostProcessor V1.1.0.
 #'
 #' The downloads come from the BayesTraits website of the University of
-#' Reading. The FabricTools and FabricPostProcessor downloads are large (80 to
-#' 215 MB each).
+#' Reading. The FabricPostProcessor download is large (80 to 145 MB).
 #'
 #' Each software package goes into its own folder in `dir`. If that folder
 #' exists, the function replaces it.
@@ -49,7 +47,7 @@
 #' install_software("bayestraits", dir = "~/software", force = TRUE)
 #' }
 install_software <- function(
-  software = c("bayestraits", "fabric_tools", "post_processor"),
+  software = c("bayestraits", "post_processor"),
   dir = tools::R_user_dir("fabricBT", "data"),
   force = FALSE
 ) {
@@ -164,19 +162,12 @@ install_software <- function(
 .download_url <- function(software, platform) {
   bt <- "https://www.evolution.reading.ac.uk/BayesTraitsV5.0.4/Files/"
   pp <- "https://www.evolution.reading.ac.uk/FabricPostProcessorV1.1.0/Files/"
-  ft <- "https://www.evolution.reading.ac.uk/FabricToolsV1.0.0/Files/"
   urls <- list(
     bayestraits = c(
       windows = "BayesTraitsV5.0.4-Win64.zip",
       linux = "BayesTraitsV5.0.4-Linux.tar.gz",
       macos_arm = "BayesTraitsV5.0.4-OSX.tar.gz",
       macos_intel = "BayesTraitsV5.0.4-OSX.tar.gz"
-    ),
-    fabric_tools = c(
-      windows = "FabricToolsV1.0.0-Win.zip",
-      linux = "FabricToolsV1.0.0-Linux.tar.gz",
-      macos_arm = "FabricToolsV1.0.0-OSX-ARM.tar.gz",
-      macos_intel = "FabricToolsV1.0.0-OSX-Intel.tar.gz"
     ),
     post_processor = c(
       windows = "FabricPostProcessor-Win64.zip",
@@ -185,7 +176,7 @@ install_software <- function(
       macos_intel = "FabricPostProcessor-OSX.tar.gz"
     )
   )
-  base <- c(bayestraits = bt, fabric_tools = ft, post_processor = pp)
+  base <- c(bayestraits = bt, post_processor = pp)
   paste0(base[[software]], urls[[software]][[platform]])
 }
 

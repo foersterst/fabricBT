@@ -1,11 +1,9 @@
 #' Check the external software
 #'
 #' @description
-#' `check_software()` finds the three software packages that fabricBT uses:
+#' `check_software()` finds the two software packages that fabricBT uses:
 #'
 #' * BayesTraits V5 (`BayesTraitsV5`).
-#' * FabricTools (`FabricUniversalPrior`, `GetTerminalBranchLength` and
-#'   `PruneToUniqueData`).
 #' * FabricPostProcessor (`FabricPostProcessor` and `CombineFabric`).
 #'
 #' The function shows the status of each software package in the console.
@@ -14,10 +12,9 @@
 #' Each software package is a folder that contains its programs. The function
 #' looks for each folder in these places, in this order:
 #'
-#' 1. The R option `fabricBT.bayestraits`, `fabricBT.fabric_tools` or
-#'    `fabricBT.post_processor`.
-#' 2. The environment variable `FABRICBT_BAYESTRAITS`, `FABRICBT_FABRIC_TOOLS`
-#'    or `FABRICBT_POST_PROCESSOR`.
+#' 1. The R option `fabricBT.bayestraits` or `fabricBT.post_processor`.
+#' 2. The environment variable `FABRICBT_BAYESTRAITS` or
+#'    `FABRICBT_POST_PROCESSOR`.
 #' 3. The folders that you saved with [set_software_path()].
 #' 4. The system `PATH`.
 #'

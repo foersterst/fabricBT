@@ -5,7 +5,7 @@
     Condition
       Error in `set_software_path()`:
       ! You must give the folder of one or more software packages.
-      i Use `bayestraits`, `fabric_tools` or `post_processor`.
+      i Use `bayestraits` or `post_processor`.
 
 ---
 
@@ -27,9 +27,9 @@
 ---
 
     Code
-      set_software_path(fabric_tools = "pp")
+      set_software_path(post_processor = "bt")
     Condition
       Error in `set_software_path()`:
-      ! `fabric_tools` must be a folder that contains FabricTools.
-      x 'pp' does not contain 'FabricUniversalPrior', 'GetTerminalBranchLength', and 'PruneToUniqueData'.
+      ! `post_processor` must be a folder that contains FabricPostProcessor.
+      x 'bt' does not contain 'FabricPostProcessor' and 'CombineFabric'.
 

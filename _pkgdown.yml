@@ -12,15 +12,18 @@ template:
 
 reference:
 - title: External software
-  desc: Find, install and register BayesTraits, FabricTools and FabricPostProcessor.
+  desc: Find, install and register BayesTraits and FabricPostProcessor.
   contents:
   - check_software
   - install_software
   - set_software_path
+- title: Prepare the data
+  contents:
+  - check_data
 - title: Priors
   contents:
-  - tune_beta_prior
-  - print.fabricBT_beta_prior
+  - tune_priors
+  - print.fabricBT_priors
 - title: Fit models
   contents:
   - fit_fabric
