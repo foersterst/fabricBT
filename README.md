@@ -1,4 +1,4 @@
-# sewist <img src="man/figures/logo.png" align="right" height="139" alt="sewist logo" />
+# sewist <img src="man/figures/logo.png" alt="sewist logo" align="right" height="139"/>
 
 sewist runs the Fabric model of [BayesTraits](http://www.evolution.reading.ac.uk/BayesTraits.html) from R. It checks the data, helps you choose priors, prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.
 
@@ -85,16 +85,16 @@ If you use sewist, please cite the package, BayesTraits and the model that you f
 
 sewist:
 
-Foerster, S. I. A. (2026). *sewist: R Interface to the Fabric Models of 'BayesTraits'*. R package version 0.0.0.9000. <https://github.com/foersterst/sewist>
+> Foerster, S. I. A. (2026). *sewist: R Interface to the Fabric Models of BayesTraits*. R package version 0.0.0.9000. <https://github.com/foersterst/sewist>
 
 BayesTraits:
 
-Pagel, M., Meade, A., & Barker, D. (2004). Bayesian Estimation of Ancestral Character States on Phylogenies. *Systematic Biology*, 53(5), 673–684. <https://doi.org/10.1080/10635150490522232>
+> Pagel, M., Meade, A., & Barker, D. (2004). Bayesian Estimation of Ancestral Character States on Phylogenies. *Systematic Biology*, 53(5), 673–684. <https://doi.org/10.1080/10635150490522232>
 
 Fabric model:
 
-Pagel, M., O'Donovan, C., & Meade, A. (2022). General statistical model shows that macroevolutionary patterns and processes are consistent with Darwinian gradualism. *Nature Communications*, 13(1), 1113. <https://doi.org/10.1038/s41467-022-28595-z>
+> Pagel, M., O'Donovan, C., & Meade, A. (2022). General statistical model shows that macroevolutionary patterns and processes are consistent with Darwinian gradualism. *Nature Communications*, 13(1), 1113. <https://doi.org/10.1038/s41467-022-28595-z>
 
 Fabric Regression model:
 
-Pagel, M., & Meade, A. (2025). Trait macroevolution in the presence of covariates. *Nature Communications*, 16(1). <https://doi.org/10.1038/s41467-025-59836-6>
+> Pagel, M., & Meade, A. (2025). Trait macroevolution in the presence of covariates. *Nature Communications*, 16(1). <https://doi.org/10.1038/s41467-025-59836-6>
