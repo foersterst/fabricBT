@@ -12,11 +12,7 @@ of that program.
 ## Usage
 
 ``` r
-set_software_path(
-  bayestraits = NULL,
-  fabric_tools = NULL,
-  post_processor = NULL
-)
+set_software_path(bayestraits = NULL, post_processor = NULL)
 ```
 
 ## Arguments
@@ -24,11 +20,6 @@ set_software_path(
 - bayestraits:
 
   A string. The folder that contains `BayesTraitsV5`.
-
-- fabric_tools:
-
-  A string. The folder that contains `FabricUniversalPrior`,
-  `GetTerminalBranchLength` and `PruneToUniqueData`.
 
 - post_processor:
 
@@ -62,7 +53,6 @@ to see the status of the software.
 if (FALSE) { # \dontrun{
 set_software_path(
   bayestraits = "~/software/BayesTraitsV5.0.4-macOS-universal",
-  fabric_tools = "~/software/FabricToolsV1.0.0-OSX-ARM",
   post_processor = "~/software/FabricPostProcessorV1.1-OSX-ARM"
 )
 } # }

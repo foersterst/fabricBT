@@ -2,8 +2,7 @@
 
 ## External software
 
-Find, install and register BayesTraits, FabricTools and
-FabricPostProcessor.
+Find, install and register BayesTraits and FabricPostProcessor.
 
 - [`check_software()`](https://foersterst.github.io/fabricBT/reference/check_software.md)
   : Check the external software
@@ -12,12 +11,17 @@ FabricPostProcessor.
 - [`set_software_path()`](https://foersterst.github.io/fabricBT/reference/set_software_path.md)
   : Save the folders of the external software
 
+## Prepare the data
+
+- [`check_data()`](https://foersterst.github.io/fabricBT/reference/check_data.md)
+  : Check and fix the data and the tree before you fit a model
+
 ## Priors
 
-- [`tune_beta_prior()`](https://foersterst.github.io/fabricBT/reference/tune_beta_prior.md)
-  : Find a prior for the Fabric betas
-- [`print(`*`<fabricBT_beta_prior>`*`)`](https://foersterst.github.io/fabricBT/reference/print.fabricBT_beta_prior.md)
-  : Show the fits of the beta prior
+- [`tune_priors()`](https://foersterst.github.io/fabricBT/reference/tune_priors.md)
+  : Find priors for the Fabric betas and the global trend
+- [`print(`*`<fabricBT_priors>`*`)`](https://foersterst.github.io/fabricBT/reference/print.fabricBT_priors.md)
+  : Show the priors
 
 ## Fit models
 

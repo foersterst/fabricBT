@@ -16,8 +16,8 @@
 <link href="deps/font-awesome-6.5.2/css/v4-shims.min.css" rel="stylesheet">
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><link href="extra.css" rel="stylesheet">
 <meta property="og:title" content="Run the Fabric and Fabric Regression Models of BayesTraits">
-<meta name="description" content="Prepares the data, runs the Fabric and Fabric Regression models in BayesTraits, post-processes the results with FabricPostProcessor, and helps you select priors with FabricTools.">
-<meta property="og:description" content="Prepares the data, runs the Fabric and Fabric Regression models in BayesTraits, post-processes the results with FabricPostProcessor, and helps you select priors with FabricTools.">
+<meta name="description" content="Prepares the data, runs the Fabric and Fabric Regression models in BayesTraits, helps you select priors, and post-processes the results with FabricPostProcessor.">
+<meta property="og:description" content="Prepares the data, runs the Fabric and Fabric Regression models in BayesTraits, helps you select priors, and post-processes the results with FabricPostProcessor.">
 <meta property="og:image" content="https://foersterst.github.io/fabricBT/logo.png">
 </head>
 <body>
@@ -56,7 +56,7 @@
 <img src="logo.png" class="logo" alt=""><h1 id="fabricbt-">fabricBT <a class="anchor" aria-label="anchor" href="#fabricbt-"></a>
 </h1>
 </div>
-<p>fabricBT runs the Fabric model of <a href="http://www.evolution.reading.ac.uk/BayesTraits.html" class="external-link">BayesTraits</a> from R. It prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.</p>
+<p>fabricBT runs the Fabric model of <a href="http://www.evolution.reading.ac.uk/BayesTraits.html" class="external-link">BayesTraits</a> from R. It checks the data, helps you choose priors, prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
@@ -64,7 +64,7 @@
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
 <span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"foersterst/fabricBT"</span><span class="op">)</span></span></code></pre></div>
-<p>fabricBT uses three external programs: BayesTraits V5, FabricTools and FabricPostProcessor. Install them one time with:</p>
+<p>fabricBT uses two external programs: BayesTraits V5 and FabricPostProcessor. Install them one time with:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://foersterst.github.io/fabricBT/">fabricBT</a></span><span class="op">)</span></span>
 <span></span>
@@ -79,14 +79,20 @@
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/utils/data.html" class="external-link">data</a></span><span class="op">(</span><span class="st">"diplocentrus"</span><span class="op">)</span></span>
 <span></span>
+<span><span class="co"># check and fix the data and the tree</span></span>
+<span><span class="va">checked</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/check_data.html">check_data</a></span><span class="op">(</span><span class="va">diplocentrus</span><span class="op">$</span><span class="va">data</span>, <span class="va">diplocentrus</span><span class="op">$</span><span class="va">tree</span><span class="op">)</span></span>
+<span></span>
+<span><span class="co"># find priors for the betas and the global trend</span></span>
+<span><span class="va">pr</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/tune_priors.html">tune_priors</a></span><span class="op">(</span><span class="va">checked</span><span class="op">$</span><span class="va">tree</span>, <span class="va">checked</span><span class="op">$</span><span class="va">data</span><span class="op">)</span></span>
+<span></span>
 <span><span class="co"># Fabric model with no global trend</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/fit_fabric.html">fit_fabric</a></span><span class="op">(</span></span>
-<span>  tree <span class="op">=</span> <span class="va">diplocentrus</span><span class="op">$</span><span class="va">tree</span>,</span>
-<span>  data <span class="op">=</span> <span class="va">diplocentrus</span><span class="op">$</span><span class="va">data</span>,</span>
+<span>  tree <span class="op">=</span> <span class="va">checked</span><span class="op">$</span><span class="va">tree</span>,</span>
+<span>  data <span class="op">=</span> <span class="va">checked</span><span class="op">$</span><span class="va">data</span>,</span>
 <span>  betas <span class="op">=</span> <span class="cn">TRUE</span>, </span>
 <span>  scalars <span class="op">=</span> <span class="cn">TRUE</span>,</span>
 <span>  trend <span class="op">=</span> <span class="cn">FALSE</span>,</span>
-<span>  priors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>beta <span class="op">=</span> <span class="st">"gamma 4.08 0.0703"</span><span class="op">)</span>,</span>
+<span>  priors <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>beta <span class="op">=</span> <span class="va">pr</span><span class="op">$</span><span class="va">priors</span><span class="op">$</span><span class="va">beta</span><span class="op">)</span>,</span>
 <span>  n_chains <span class="op">=</span> <span class="fl">4</span>,</span>
 <span>  iterations <span class="op">=</span> <span class="fl">1e6</span>,</span>
 <span>  burnin <span class="op">=</span> <span class="fl">1e5</span>,</span>
@@ -106,7 +112,7 @@
 <span></span>
 <span><span class="co"># summarise stones</span></span>
 <span><span class="fu"><a href="reference/summarise_stones.html">summarise_stones</a></span><span class="op">(</span><span class="va">fit</span><span class="op">$</span><span class="va">path</span><span class="op">[</span><span class="va">fit</span><span class="op">$</span><span class="va">file</span> <span class="op">==</span> <span class="st">"Stones"</span><span class="op">]</span><span class="op">)</span></span></code></pre></div>
-<p><code><a href="reference/fit_fabric.html">fit_fabric()</a></code> also fits the other models of the Fabric family by enabling/disabling arguments <code>betas</code>, <code>scalars</code> and <code>trend</code>:</p>
+<p><code><a href="reference/fit_fabric.html">fit_fabric()</a></code> also fits the other models of the Fabric family by enabling/disabling arguments <code>betas</code>, <code>scalars</code> and <code>trend</code>. For a model with a trend, use both priors: <code>priors = pr$priors</code>.</p>
 <table class="table">
 <thead><tr>
 <th>Model</th>

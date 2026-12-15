@@ -15,7 +15,7 @@ can find.
 
 ``` r
 install_software(
-  software = c("bayestraits", "fabric_tools", "post_processor"),
+  software = c("bayestraits", "post_processor"),
   dir = tools::R_user_dir("fabricBT", "data"),
   force = FALSE
 )
@@ -25,9 +25,9 @@ install_software(
 
 - software:
 
-  A character vector. The software packages to install. Use one or more
-  of `"bayestraits"`, `"fabric_tools"` and `"post_processor"`. By
-  default, the function installs all three.
+  A character vector. The software packages to install. Use one or both
+  of `"bayestraits"` and `"post_processor"`. By default, the function
+  installs both.
 
 - dir:
 
@@ -52,13 +52,10 @@ The function downloads these versions:
 
 - BayesTraits V5.0.4.
 
-- FabricTools V1.0.0.
-
 - FabricPostProcessor V1.1.0.
 
 The downloads come from the BayesTraits website of the University of
-Reading. The FabricTools and FabricPostProcessor downloads are large (80
-to 215 MB each).
+Reading. The FabricPostProcessor download is large (80 to 145 MB).
 
 Each software package goes into its own folder in `dir`. If that folder
 exists, the function replaces it.
