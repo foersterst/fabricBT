@@ -1,5 +1,5 @@
 Package: sewist
-Title: Run the Fabric and Fabric Regression Models of 'BayesTraits'
+Title: R Interface to the Fabric Models of 'BayesTraits'
 Version: 0.0.0.9000
 Authors@R:
     person("Stenio I A", "Foerster", , "stenio.foerster@slu.se", role = c("aut", "cre"),
