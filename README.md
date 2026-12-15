@@ -1,4 +1,4 @@
-# sewist
+# sewist <img src="man/figures/logo.png" align="right" height="139" alt="sewist logo" />
 
 sewist runs the Fabric model of [BayesTraits](http://www.evolution.reading.ac.uk/BayesTraits.html) from R. It checks the data, helps you choose priors, prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.
 
