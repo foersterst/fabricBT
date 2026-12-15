@@ -2,7 +2,8 @@ Package: fabricBT
 Title: Run the Fabric and Fabric Regression Models of 'BayesTraits'
 Version: 0.0.0.9000
 Authors@R:
-    person("Stenio", "Foerster", , "stenio.foerster@slu.se", role = c("aut", "cre"))
+    person("Stenio I A", "Foerster", , "stenio.foerster@slu.se", role = c("aut", "cre"),
+           comment = c(ORCID = "0000-0001-9639-9009"))
 Description: Prepares the data, runs the Fabric and Fabric Regression models
     in 'BayesTraits', post-processes the results with 'FabricPostProcessor',
     and helps you select priors with 'FabricTools'.
