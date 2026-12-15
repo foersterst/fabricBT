@@ -102,8 +102,8 @@ that you fit.
 
 sewist:
 
-Foerster, S. I. A. (2026). *sewist: Run the Fabric and Fabric Regression
-Models of ‘BayesTraits’*. R package version 0.0.0.9000.
+Foerster, S. I. A. (2026). *sewist: R Interface to the Fabric Models of
+‘BayesTraits’*. R package version 0.0.0.9000.
 <https://github.com/foersterst/sewist>
 
 BayesTraits:
