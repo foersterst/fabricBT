@@ -46,7 +46,7 @@ A list, invisibly, with these elements:
 - `tree`: The tree.
 
 Use them in
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md).
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md).
 
 ## Details
 
@@ -68,7 +68,7 @@ with an error.
 
 ## See also
 
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
 to fit the model.
 
 ## Examples

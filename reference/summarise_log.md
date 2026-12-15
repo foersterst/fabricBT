@@ -22,7 +22,7 @@ summarise_log(
 
   A character vector with the paths of the `Log` files, one for each
   chain. For example, the `path` column of the rows of
-  [`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+  [`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
   where `file` is `"Log"`.
 
 - interval_type:
@@ -72,7 +72,7 @@ small in relation to `sd`.
 
 ## See also
 
-[`check_convergence()`](https://foersterst.github.io/fabricBT/reference/check_convergence.md)
+[`check_convergence()`](https://foersterst.github.io/sewist/reference/check_convergence.md)
 to check the chains before you use the summaries.
 
 ## Examples

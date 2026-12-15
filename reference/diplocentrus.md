@@ -2,8 +2,8 @@
 
 The carapace length of 21 species of the scorpion genus *Diplocentrus*,
 and a time-calibrated phylogeny of these species. Use these data to try
-the functions of fabricBT, for example
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md).
+the functions of sewist, for example
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md).
 
 ## Usage
 

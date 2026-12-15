@@ -1,14 +1,14 @@
 # Install the external software
 
 `install_software()` downloads the official builds of the software that
-fabricBT uses, and saves their folders with
-[`set_software_path()`](https://foersterst.github.io/fabricBT/reference/set_software_path.md).
+sewist uses, and saves their folders with
+[`set_software_path()`](https://foersterst.github.io/sewist/reference/set_software_path.md).
 The function selects the build for your operating system and processor.
 It supports Windows (x64), Linux (x64) and macOS (Apple silicon and
 Intel).
 
 By default, the function does not install a software package that
-[`check_software()`](https://foersterst.github.io/fabricBT/reference/check_software.md)
+[`check_software()`](https://foersterst.github.io/sewist/reference/check_software.md)
 can find.
 
 ## Usage
@@ -16,7 +16,7 @@ can find.
 ``` r
 install_software(
   software = c("bayestraits", "post_processor"),
-  dir = tools::R_user_dir("fabricBT", "data"),
+  dir = tools::R_user_dir("sewist", "data"),
   force = FALSE
 )
 ```
@@ -33,7 +33,7 @@ install_software(
 
   A string. The folder for the software. The function makes the folder
   if it does not exist. By default, the function uses the user data
-  folder of fabricBT (see
+  folder of sewist (see
   [`tools::R_user_dir()`](https://rdrr.io/r/tools/userdir.html)).
 
 - force:
@@ -61,12 +61,12 @@ Each software package goes into its own folder in `dir`. If that folder
 exists, the function replaces it.
 
 The R options and environment variables that
-[`check_software()`](https://foersterst.github.io/fabricBT/reference/check_software.md)
+[`check_software()`](https://foersterst.github.io/sewist/reference/check_software.md)
 lists have priority over the saved folders.
 
 ## See also
 
-[`check_software()`](https://foersterst.github.io/fabricBT/reference/check_software.md)
+[`check_software()`](https://foersterst.github.io/sewist/reference/check_software.md)
 to see the status of the software.
 
 ## Examples

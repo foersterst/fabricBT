@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-<title>Run the Fabric and Fabric Regression Models of BayesTraits • fabricBT</title>
+<title>Run the Fabric and Fabric Regression Models of BayesTraits • sewist</title>
 <!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
 <link rel="icon" type="”image/svg+xml”" href="favicon.svg">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -18,7 +18,7 @@
 <meta property="og:title" content="Run the Fabric and Fabric Regression Models of BayesTraits">
 <meta name="description" content="Prepares the data, runs the Fabric and Fabric Regression models in BayesTraits, helps you select priors, and post-processes the results with FabricPostProcessor.">
 <meta property="og:description" content="Prepares the data, runs the Fabric and Fabric Regression models in BayesTraits, helps you select priors, and post-processes the results with FabricPostProcessor.">
-<meta property="og:image" content="https://foersterst.github.io/fabricBT/logo.png">
+<meta property="og:image" content="https://foersterst.github.io/sewist/logo.png">
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -26,7 +26,7 @@
 
     <nav class="navbar navbar-expand-lg fixed-top bg-light" data-bs-theme="light" aria-label="Site navigation"><div class="container">
 
-    <a class="navbar-brand me-2" href="index.html">fabricBT</a>
+    <a class="navbar-brand me-2" href="index.html">sewist</a>
 
     <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.0.0.9000</small>
 
@@ -43,7 +43,7 @@
 <li class="nav-item"><form class="form-inline" role="search">
  <input class="form-control" type="search" name="search-input" id="search-input" autocomplete="off" aria-label="Search site" placeholder="Search for" data-search-index="search.json">
 </form></li>
-<li class="nav-item"><a class="external-link nav-link" href="https://github.com/foersterst/fabricBT/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
+<li class="nav-item"><a class="external-link nav-link" href="https://github.com/foersterst/sewist/" aria-label="GitHub"><span class="fa fab fa-github fa-lg"></span></a></li>
       </ul>
 </div>
 
@@ -53,22 +53,22 @@
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header">
-<img src="logo.png" class="logo" alt=""><h1 id="fabricbt-">fabricBT <a class="anchor" aria-label="anchor" href="#fabricbt-"></a>
+<img src="logo.png" class="logo" alt=""><h1 id="sewist-">sewist <a class="anchor" aria-label="anchor" href="#sewist-"></a>
 </h1>
 </div>
-<p>fabricBT runs the Fabric model of <a href="http://www.evolution.reading.ac.uk/BayesTraits.html" class="external-link">BayesTraits</a> from R. It checks the data, helps you choose priors, prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.</p>
+<p>sewist runs the Fabric model of <a href="http://www.evolution.reading.ac.uk/BayesTraits.html" class="external-link">BayesTraits</a> from R. It checks the data, helps you choose priors, prepares the input files, runs the MCMC chains in parallel, checks their convergence and summarises the results.</p>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>
-<p>Install fabricBT from GitHub with pak:</p>
+<p>Install sewist from GitHub with pak:</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="co"># install.packages("pak")</span></span>
-<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"foersterst/fabricBT"</span><span class="op">)</span></span></code></pre></div>
-<p>fabricBT uses two external programs: BayesTraits V5 and FabricPostProcessor. Install them one time with:</p>
+<span><span class="fu">pak</span><span class="fu">::</span><span class="fu"><a href="https://pak.r-lib.org/reference/pak.html" class="external-link">pak</a></span><span class="op">(</span><span class="st">"foersterst/sewist"</span><span class="op">)</span></span></code></pre></div>
+<p>sewist uses two external programs: BayesTraits V5 and FabricPostProcessor. Install them one time with:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://foersterst.github.io/fabricBT/">fabricBT</a></span><span class="op">)</span></span>
+<code class="sourceCode R"><span><span class="kw"><a href="https://rdrr.io/r/base/library.html" class="external-link">library</a></span><span class="op">(</span><span class="va"><a href="https://foersterst.github.io/sewist/">sewist</a></span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="reference/check_software.html">check_software</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># shows which programs fabricBT can find</span></span>
+<span><span class="fu"><a href="reference/check_software.html">check_software</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># shows which programs sewist can find</span></span>
 <span><span class="fu"><a href="reference/install_software.html">install_software</a></span><span class="op">(</span><span class="op">)</span> <span class="co"># downloads the missing programs</span></span></code></pre></div>
 <p>If the programs are already on your computer, give their folders with <code><a href="reference/set_software_path.html">set_software_path()</a></code>.</p>
 </div>
@@ -160,14 +160,27 @@
 </tbody>
 </table>
 <p>See Table 1 in Pagel et al. (<a href="https://www.nature.com/articles/s41467-022-28595-z" class="external-link">2022</a>) for an example.</p>
-<p>Visit the <a href="https://foersterst.github.io/fabricBT/">package website</a>, or my <a href="https://foersterst.github.io" class="external-link">personal website</a> for more.</p>
+<p>Visit the <a href="https://foersterst.github.io/sewist/">package website</a>, or my <a href="https://foersterst.github.io" class="external-link">personal website</a> for more.</p>
+</div>
+<div class="section level2">
+<h2 id="citation">Citation<a class="anchor" aria-label="anchor" href="#citation"></a>
+</h2>
+<p>If you use sewist, please cite the package, BayesTraits and the model that you fit.</p>
+<p>sewist:</p>
+<p>Foerster, S. I. A. (2026). <em>sewist: Run the Fabric and Fabric Regression Models of ‘BayesTraits’</em>. R package version 0.0.0.9000. <a href="https://github.com/foersterst/sewist" class="external-link uri">https://github.com/foersterst/sewist</a></p>
+<p>BayesTraits:</p>
+<p>Pagel, M., Meade, A., &amp; Barker, D. (2004). Bayesian Estimation of Ancestral Character States on Phylogenies. <em>Systematic Biology</em>, 53(5), 673–684. <a href="https://doi.org/10.1080/10635150490522232" class="external-link uri">https://doi.org/10.1080/10635150490522232</a></p>
+<p>Fabric model:</p>
+<p>Pagel, M., O’Donovan, C., &amp; Meade, A. (2022). General statistical model shows that macroevolutionary patterns and processes are consistent with Darwinian gradualism. <em>Nature Communications</em>, 13(1), 1113. <a href="https://doi.org/10.1038/s41467-022-28595-z" class="external-link uri">https://doi.org/10.1038/s41467-022-28595-z</a></p>
+<p>Fabric Regression model:</p>
+<p>Pagel, M., &amp; Meade, A. (2025). Trait macroevolution in the presence of covariates. <em>Nature Communications</em>, 16(1). <a href="https://doi.org/10.1038/s41467-025-59836-6" class="external-link uri">https://doi.org/10.1038/s41467-025-59836-6</a></p>
 </div>
 </div>
   </main><aside class="col-md-3"><div class="links">
 <h2 data-toc-skip>Links</h2>
 <ul class="list-unstyled">
-<li><a href="https://github.com/foersterst/fabricBT/" class="external-link">Browse source code</a></li>
-<li><a href="https://github.com/foersterst/fabricBT/issues" class="external-link">Report a bug</a></li>
+<li><a href="https://github.com/foersterst/sewist/" class="external-link">Browse source code</a></li>
+<li><a href="https://github.com/foersterst/sewist/issues" class="external-link">Report a bug</a></li>
 </ul>
 </div>
 
@@ -183,7 +196,7 @@
 <div class="citation">
 <h2 data-toc-skip>Citation</h2>
 <ul class="list-unstyled">
-<li><a href="authors.html#citation">Citing fabricBT</a></li>
+<li><a href="authors.html#citation">Citing sewist</a></li>
 </ul>
 </div>
 

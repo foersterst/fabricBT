@@ -1,4 +1,4 @@
 # License
 
     YEAR: 2026
-    COPYRIGHT HOLDER: fabricBT authors
+    COPYRIGHT HOLDER: sewist authors

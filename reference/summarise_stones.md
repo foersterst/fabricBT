@@ -17,7 +17,7 @@ summarise_stones(stones, print = TRUE)
 
   A character vector with the paths of the `Stones` files, one for each
   chain. For example, the `path` column of the rows of
-  [`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+  [`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
   where `file` is `"Stones"`.
 
 - print:
@@ -41,7 +41,7 @@ make the chains longer.
 
 ## See also
 
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
 to run the stepping-stone sampler with the argument `stones`.
 
 ## Examples

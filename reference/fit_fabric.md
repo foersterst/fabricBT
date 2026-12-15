@@ -237,7 +237,7 @@ result contains all the chains.
 
 ## See also
 
-[`check_software()`](https://foersterst.github.io/fabricBT/reference/check_software.md)
+[`check_software()`](https://foersterst.github.io/sewist/reference/check_software.md)
 to find BayesTraits.
 
 ## Examples

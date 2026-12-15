@@ -24,7 +24,7 @@ standard deviation of `trend_scale * sqrt(sigma^2 / T)`. `T` is the mean
 distance from the root to the tips.
 
 Give the result to
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
 in `priors = result$priors`.
 
 ## Usage
@@ -59,7 +59,7 @@ tune_priors(tree, data, sigma2 = NULL, cost = 2, trend_scale = 1, print = TRUE)
   A number. The cost, in log units, of one beta at the highest point of
   the beta prior. The function uses it only to show the threshold of
   each beta prior. Give the same value to `beta_cost` in
-  [`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md).
+  [`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md).
 
 - trend_scale:
 
@@ -78,7 +78,7 @@ A list, invisibly, with these elements:
 
 - `priors`: A list with the prior strings `beta` (the best distribution)
   and `trend`. Give it to
-  [`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md).
+  [`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md).
 
 - `threshold`: The threshold of the best beta prior, or `NA`.
 
@@ -102,11 +102,11 @@ A list, invisibly, with these elements:
 ## Beta prior
 
 The threshold is `-cost - log(max density)`.
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
 calculates it in the same way from `beta_cost`. A gamma or Weibull prior
 with a shape below 1 has no highest point, so it has no threshold. You
 can't use such a prior with
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md).
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md).
 If the best prior has this problem, the function tells you the best
 prior that you can use.
 
@@ -119,8 +119,8 @@ and standard deviation of the log values.
 Pagel et al. (2022) used a normal prior with a standard deviation of
 0.1, and BayesTraits uses a standard deviation of 1. These values do not
 change with the units of the trait or the tree. The trend prior of
-`tune_priors()` does change with them. It is a method of fabricBT, not
-of Pagel et al.
+`tune_priors()` does change with them. It is a method of sewist, not of
+Pagel et al.
 
 The trend is a change of the trait mean for each unit of time. Over the
 depth of the tree, `T`, a trend of `sqrt(sigma^2 / T)` moves the mean as
@@ -141,7 +141,7 @@ Darwinian gradualism. *Nature Communications*, 13, 1113.
 
 ## See also
 
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
 to fit the model with the priors.
 
 ## Examples

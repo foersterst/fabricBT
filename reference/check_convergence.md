@@ -17,7 +17,7 @@ check_convergence(logfile, print = TRUE)
 
   A character vector with the paths of the `Log` files, one for each
   chain. For example, the `path` column of the rows of
-  [`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+  [`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
   where `file` is `"Log"`.
 
 - print:
@@ -64,7 +64,7 @@ In the console, the function shows these values in yellow or red:
 
 ## See also
 
-[`fit_fabric()`](https://foersterst.github.io/fabricBT/reference/fit_fabric.md)
+[`fit_fabric()`](https://foersterst.github.io/sewist/reference/fit_fabric.md)
 to make the `Log` files.
 
 ## Examples
